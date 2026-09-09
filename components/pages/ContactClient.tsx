@@ -36,7 +36,7 @@ export default function ContactClient() {
       <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-3">
         <SocialLink label="GitHub" href={profile.socials.github} handle="@subham007ai" />
         <SocialLink label="LinkedIn" href={profile.socials.linkedin} handle="in/subham-sarangi007" />
-        <SocialLink label="X / Twitter" href={profile.socials.x} handle="@subhamxai" />
+        <SocialLink label="X / Twitter" href={profile.socials.x} handle="@subhm0x" />
       </div>
 
       <section className="mt-14 border-t hairline border-t-line pt-6" aria-labelledby="resume-status">

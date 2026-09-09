@@ -228,7 +228,7 @@ export default function Nav() {
                       href={profile.socials.x}
                       icon="x"
                       label="DM on X"
-                      sub="@subhamxai"
+                      sub="@subhm0x"
                       onTap={() => setOpen(false)}
                     />
                   </ul>

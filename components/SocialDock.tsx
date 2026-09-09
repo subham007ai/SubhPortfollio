@@ -102,7 +102,7 @@ export default function SocialDock({ className = "" }: { className?: string }) {
     {
       name: "Twitter / X",
       href: profile.socials.x,
-      label: "X @subhamxai",
+      label: "X @subhm0x",
       icon: <TwitterIcon />
     },
     {

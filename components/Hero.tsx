@@ -37,7 +37,7 @@ export default function Hero() {
           </p>
 
           <p className="text-sm sm:text-[15px] leading-relaxed text-muted">
-            Outside of my CS-AIML coursework at SOA University, I build bespoke client web apps, freelance on full-stack projects like <a href="https://websiteagencydesign.vercel.app/" target="_blank" rel="noreferrer" className="underline underline-offset-4 decoration-muted/60 hover:decoration-fg hover:text-fg transition-colors">Sitora</a>, and share what I&apos;m building on X as <a href="https://x.com/subhamxai" target="_blank" rel="noreferrer" className="underline underline-offset-4 decoration-muted/60 hover:decoration-fg hover:text-fg transition-colors">@subhamxai</a>.
+            Outside of my CS-AIML coursework at SOA University, I build bespoke client web apps, freelance on full-stack projects like <a href="https://websiteagencydesign.vercel.app/" target="_blank" rel="noreferrer" className="underline underline-offset-4 decoration-muted/60 hover:decoration-fg hover:text-fg transition-colors">Sitora</a>, and share what I&apos;m building on X as <a href="https://x.com/subhm0x" target="_blank" rel="noreferrer" className="underline underline-offset-4 decoration-muted/60 hover:decoration-fg hover:text-fg transition-colors">@subhm0x</a>.
           </p>
 
           <p className="text-sm sm:text-[15px] leading-relaxed text-muted">

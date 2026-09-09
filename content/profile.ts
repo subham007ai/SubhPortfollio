@@ -9,7 +9,7 @@ export const profile = {
   socials: {
     github: "https://github.com/subham007ai",
     linkedin: "https://www.linkedin.com/in/subham-sarangi007/",
-    x: "https://x.com/subhamxai",
+    x: "https://x.com/subhm0x",
     instagram: ""
   },
   shortBio:
