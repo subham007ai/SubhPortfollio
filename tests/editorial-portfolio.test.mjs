@@ -55,3 +55,14 @@ test("tech stack showcases authentic tools marquee and excludes unverified skill
   assert.doesNotMatch(techStack, /pgvector/);
 });
 
+test("not-found implements the minimalist typographic 404 and accessible go back flow", async () => {
+  const notFound = await read("app/not-found.tsx");
+  const notFoundView = await read("components/NotFoundView.tsx");
+
+  assert.match(notFound, /NotFoundView/);
+  assert.match(notFoundView, /Go back/);
+  assert.match(notFoundView, /404 - Page Not Found/);
+  assert.match(notFoundView, /handleBack/);
+});
+
+
