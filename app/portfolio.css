@@ -205,6 +205,8 @@ kbd {
   width: 36px;
   height: 36px;
   justify-content: center;
+  border: 0;
+  background: transparent;
   border-radius: var(--radius-plate);
   color: var(--muted);
   position: relative;
@@ -212,22 +214,24 @@ kbd {
 
 .sound-ambient-on {
   color: var(--hand-ink) !important;
-  border-color: color-mix(in srgb, var(--hand-ink) 45%, transparent) !important;
 }
 
 .sound-ambient-on::after {
   content: "";
   position: absolute;
-  top: 5px;
-  right: 5px;
-  width: 5px;
-  height: 5px;
+  top: 6px;
+  right: 6px;
+  width: 4.5px;
+  height: 4.5px;
   border-radius: 50%;
   background: var(--hand-ink);
 }
 
 @media (hover: hover) {
-  .icon-action:hover,
+  .icon-action:hover {
+    background: transparent;
+    color: var(--fg);
+  }
   .search-results a:hover,
   .phone-menu nav a:hover {
     background: var(--bg-elevated);
@@ -1474,6 +1478,75 @@ dialog::backdrop {
   color: var(--hand-ink);
 }
 
+:root[data-theme="light"] .contrib-pin.lvl-0 span,
+:root[data-theme="light"] .contrib-pin.lvl-0 b {
+  width: 3px;
+  height: 3px;
+  background: #cfcfc6;
+  opacity: 0.95;
+}
+
+:root[data-theme="light"] .contrib-pin.lvl-1 span,
+:root[data-theme="light"] .contrib-pin.lvl-1 b {
+  width: 5.5px;
+  height: 5.5px;
+  background: #71717a;
+  opacity: 0.88;
+}
+
+:root[data-theme="light"] .contrib-pin.lvl-2 span,
+:root[data-theme="light"] .contrib-pin.lvl-2 b {
+  width: 7px;
+  height: 7px;
+  background: #3f3f46;
+  opacity: 0.95;
+}
+
+:root[data-theme="light"] .contrib-pin.lvl-3 span,
+:root[data-theme="light"] .contrib-pin.lvl-3 b {
+  width: 8.5px;
+  height: 8.5px;
+  background: #18181b;
+  box-shadow: 0 0 0 1.5px rgba(24, 24, 27, 0.16);
+}
+
+:root[data-theme="light"] .contrib-pin.lvl-4 span,
+:root[data-theme="light"] .contrib-pin.lvl-4 b {
+  width: 9.5px;
+  height: 9.5px;
+  background: #c2410c;
+  box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.22);
+}
+
+:root[data-theme="light"] .contrib-ascii.lvl-0,
+:root[data-theme="light"] .contrib-ascii-legend.lvl-0 {
+  color: #b8b8b0;
+}
+
+:root[data-theme="light"] .contrib-ascii.lvl-1,
+:root[data-theme="light"] .contrib-ascii-legend.lvl-1 {
+  color: #6b7280;
+}
+
+:root[data-theme="light"] .contrib-ascii.lvl-2,
+:root[data-theme="light"] .contrib-ascii-legend.lvl-2 {
+  color: #3f3f46;
+}
+
+:root[data-theme="light"] .contrib-ascii.lvl-3,
+:root[data-theme="light"] .contrib-ascii-legend.lvl-3 {
+  color: #111113;
+}
+
+:root[data-theme="light"] .contrib-ascii.lvl-4,
+:root[data-theme="light"] .contrib-ascii-legend.lvl-4 {
+  color: #c2410c;
+}
+
+:root[data-theme="light"] .contrib-dim {
+  opacity: 0.36 !important;
+}
+
 @media (hover: hover) {
   .contrib-ascii:hover {
     transform: scale(1.35);
@@ -1789,27 +1862,30 @@ dialog::backdrop {
   .hero-clock-line {
     display: none;
   }
+  .hero-top-right {
+    padding-bottom: 4px;
+  }
   .mobile-theme-slot {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 6px;
+    gap: 2px;
   }
   .mobile-theme-slot .icon-action,
   .mobile-subpage-dock .icon-action {
-    border: 1px solid var(--line-strong);
-    background: var(--bg-elevated);
+    border: 0;
+    background: transparent;
     color: var(--fg);
   }
   .mobile-subpage-dock {
     position: sticky;
-    top: 12px;
+    top: 10px;
     z-index: 35;
     display: flex;
     justify-content: flex-end;
-    gap: 6px;
+    gap: 2px;
     padding-inline: var(--gutter);
-    margin-top: 12px;
+    margin-top: 10px;
     margin-bottom: 6px;
     pointer-events: none;
   }
