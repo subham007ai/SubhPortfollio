@@ -17,14 +17,14 @@ export default function OgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#fffefa",
+          background: "linear-gradient(160deg, #101216 0%, #07080a 100%)",
           padding: "64px",
           fontFamily: "sans-serif"
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <div style={{ width: 14, height: 14, borderRadius: 999, background: "#116a64" }} />
-          <div style={{ color: "#5c6662", fontSize: 30 }}>
+          <div style={{ width: 14, height: 14, borderRadius: 999, background: "#4ade80" }} />
+          <div style={{ color: "#9a9ba3", fontSize: 28 }}>
             {profile.city}
           </div>
         </div>
@@ -32,17 +32,17 @@ export default function OgImage() {
           style={{
             display: "flex",
             flexDirection: "column",
-            color: "#17211f",
-            fontSize: 148,
-            fontWeight: 800,
-            lineHeight: 0.95,
-            letterSpacing: -6
+            color: "#f4f4f2",
+            fontSize: 136,
+            fontWeight: 700,
+            lineHeight: 0.96,
+            letterSpacing: -5
           }}
         >
           <span>Subham</span>
-          <span style={{ color: "#116a64" }}>Sarangi</span>
+          <span style={{ color: "#e2b07a" }}>Sarangi</span>
         </div>
-        <div style={{ display: "flex", color: "#17211f", fontSize: 40 }}>
+        <div style={{ display: "flex", color: "#9a9ba3", fontSize: 38 }}>
           {profile.role}
         </div>
       </div>
