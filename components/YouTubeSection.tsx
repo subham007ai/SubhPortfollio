@@ -121,8 +121,9 @@ export default function YouTubeSection() {
     <section className="yt-section reveal reveal-2" aria-labelledby="youtube-heading">
       <div className="yt-head">
         <div>
-          <span className="dot-matrix">Watch · YouTube</span>
-          <h2 id="youtube-heading">Latest Uploads &amp; Reels</h2>
+          <span className="dot-matrix">Watch</span>
+          <h2 id="youtube-heading">Latest Videos</h2>
+          <p className="yt-sub">Short-form documentaries</p>
         </div>
         <a
           href={channelUrl}

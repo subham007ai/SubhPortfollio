@@ -32,6 +32,14 @@ function extractTag(block: string, tag: string): string {
   return match ? decodeEntities(match[1].trim()) : "";
 }
 
+function cleanVideoText(raw: string): string {
+  return raw
+    .replace(/(?:^|\s)#[A-Za-z0-9_]+/g, " ")
+    .replace(/\s*[|·\-–—]\s*$/, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 export async function GET() {
   try {
     const res = await fetch(
@@ -49,16 +57,18 @@ export async function GET() {
 
     const videos: YouTubeVideo[] = entries.slice(0, 12).map(entry => {
       const id = extractTag(entry, "yt:videoId");
-      const title = extractTag(entry, "title");
+      const rawTitle = extractTag(entry, "title");
+      const title = cleanVideoText(rawTitle) || rawTitle;
       const linkMatch = entry.match(/<link[^>]+rel="alternate"[^>]+href="([^"]+)"/);
       const url = linkMatch ? linkMatch[1] : `https://www.youtube.com/watch?v=${id}`;
       const publishedRaw = extractTag(entry, "published");
       const thumbMatch = entry.match(/<media:thumbnail[^>]+url="([^"]+)"/);
       const thumbnail = thumbMatch ? thumbMatch[1] : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-      const desc = extractTag(entry, "media:description")
+      const rawDesc = extractTag(entry, "media:description")
         .split(/\r?\n/)
         .map(line => line.trim())
         .find(line => line.length > 0 && !line.startsWith("#")) ?? "";
+      const desc = cleanVideoText(rawDesc);
 
       return {
         id,

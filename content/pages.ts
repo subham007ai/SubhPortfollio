@@ -53,8 +53,8 @@ export const contactCopy = [
 ];
 
 export const writing = {
-  title: "Videos & raw notes.",
-  intro: "Short documentary reels on how tech and money actually work, plus notes from my builds."
+  title: "Ideas, experiments & stories.",
+  intro: "Exploring technology, artificial intelligence, business and engineering through research, writing and visual storytelling."
 };
 
 export const work = {
