@@ -1,10 +1,10 @@
-export type IconName = "index" | "about" | "work" | "journey" | "notes" | "contact" | "mail" | "github" | "x";
+export const siteOrigin = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://subh-portfollio.vercel.app").origin;
 
-export const routes: { href: string; label: string; icon: IconName }[] = [
-  { href: "/",        label: "Index",   icon: "index" },
-  { href: "/about",   label: "About",   icon: "about" },
-  { href: "/work",    label: "Work",    icon: "work" },
-  { href: "/journey", label: "Journey", icon: "journey" },
-  { href: "/notes",   label: "Notes",   icon: "notes" },
-  { href: "/contact", label: "Contact", icon: "contact" }
+export const routes = [
+  { href: "/", label: "Index" },
+  { href: "/about", label: "About" },
+  { href: "/work", label: "Work" },
+  { href: "/journey", label: "Journey" },
+  { href: "/journal", label: "Journal" },
+  { href: "/contact", label: "Contact" }
 ];

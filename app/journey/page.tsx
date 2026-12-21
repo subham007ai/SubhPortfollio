@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import JourneyClient from "@/components/pages/JourneyClient";
+import { journey } from "@/content/journey";
+import PageTitle from "@/components/PageTitle";
+import JourneyExplorer from "@/components/JourneyExplorer";
 
 export const metadata: Metadata = {
   title: "Journey — Subham Sarangi",
-  description: "Four schools, one university, two hackathons — the path from Bhubaneswar classrooms to AI engineering at SOA."
+  description: journey.intro
 };
 
 export default function JourneyPage() {
-  return <JourneyClient />;
+  return (
+    <article className="inside inset path">
+      <PageTitle eyebrow="Timeline & Credentials" title={journey.title} subtitle={journey.intro} seed={4} />
+      <JourneyExplorer />
+    </article>
+  );
 }

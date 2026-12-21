@@ -1,21 +1,101 @@
-export type SkillGroup = { label: string; items: string[] };
-
-export const topSkills = [
-  { name: "Web Development", meaning: "Full-stack web applications with Next.js, React, TypeScript, and Tailwind CSS. Responsive, fast, and structured cleanly." },
-  { name: "Computer Vision & ML", meaning: "Image preprocessing pipelines, CNN transfer learning (EfficientNet, MobileNet), and real-time model deployment." },
-  { name: "Interface Design", meaning: "Custom UI components, fluid micro-interactions with Framer Motion, and consistent design systems without templates." }
+export const tools = [
+  "Python",
+  "TensorFlow",
+  "Keras",
+  "scikit-learn",
+  "OpenCV",
+  "NumPy",
+  "Pandas",
+  "Flask",
+  "Streamlit",
+  "React",
+  "Next.js",
+  "TypeScript",
+  "JavaScript",
+  "Tailwind CSS",
+  "Git",
+  "GitHub"
 ];
-
-export const fullStack: SkillGroup[] = [
-  { label: "Languages", items: ["Python", "TypeScript", "JavaScript", "HTML", "CSS", "SQL"] },
-  { label: "Data & ML", items: ["NumPy", "Pandas", "scikit-learn", "PyTorch", "TensorFlow / Keras", "OpenCV", "EfficientNet", "Matplotlib", "Seaborn"] },
-  { label: "Web", items: ["Next.js", "React", "Tailwind CSS", "Framer Motion", "Lenis", "Zod", "React Hook Form"] },
-  { label: "Backend / Infra", items: ["Flask", "FastAPI", "Node", "Docker", "REST"] },
-  { label: "Tools", items: ["Git", "GitHub", "VS Code", "Jupyter", "Vercel", "Figma"] }
+export const fullStack = [
+  {
+    label: "Languages",
+    items: [
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "HTML",
+      "CSS"
+    ]
+  },
+  {
+    label: "Machine Learning & Deep Learning",
+    items: [
+      "TensorFlow",
+      "Keras",
+      "scikit-learn"
+    ]
+  },
+  {
+    label: "Data Analysis",
+    items: [
+      "NumPy",
+      "Pandas",
+      "Matplotlib",
+      "Seaborn"
+    ]
+  },
+  {
+    label: "Computer Vision",
+    items: [
+      "OpenCV"
+    ]
+  },
+  {
+    label: "Frontend",
+    items: [
+      "React",
+      "Next.js",
+      "Tailwind CSS"
+    ]
+  },
+  {
+    label: "Backend & AI Interfaces",
+    items: [
+      "Flask",
+      "Streamlit"
+    ]
+  },
+  {
+    label: "UI & Interaction",
+    items: [
+      "Framer Motion",
+      "Lenis",
+      "Zod",
+      "React Hook Form"
+    ]
+  },
+  {
+    label: "Development Tools",
+    items: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Jupyter",
+      "Vercel"
+    ]
+  }
 ];
-
 export const languages = [
-  { name: "English", level: "Professional Working" },
-  { name: "Hindi", level: "Professional Working" },
-  { name: "Odia", level: "Native" }
+  {
+    name: "English",
+    level: "Professional Working"
+  },
+  {
+    name: "Hindi",
+    level: "Professional Working"
+  },
+  {
+    name: "Odia",
+    level: "Native"
+  }
 ];

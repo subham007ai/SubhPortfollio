@@ -1,135 +1,159 @@
 "use client";
 
+import { useState, type ReactNode } from "react";
+import { FileText, Github, Mail, Youtube } from "lucide-react";
 import { profile } from "@/content/profile";
+import { playTick } from "@/lib/sound";
 
-export interface SocialItem {
-  name: string;
-  href: string;
+export function XIcon() {
+  return (
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18.9 2H22l-7.7 8.8L23.4 22h-7.1l-5.6-7.3L4.3 22H1.1l8.1-9.4L.5 2h7.2l5.1 6.7L18.9 2Zm-1.1 18h1.8L6.7 3.9H4.8Z" />
+    </svg>
+  );
+}
+
+function LinkedInBoxIcon() {
+  return (
+    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="4" />
+      <path d="M8 11v5" />
+      <path d="M8 8v.01" />
+      <path d="M12 16v-5" />
+      <path d="M16 16v-3a2 2 0 0 0-4 0" />
+    </svg>
+  );
+}
+
+type DockEntry = {
+  id: string;
   label: string;
-  icon: React.ReactNode;
-}
+  href: string;
+  external?: boolean;
+  download?: boolean;
+  handle: string;
+  domain: string;
+  note: string;
+  icon: ReactNode;
+};
 
-export function GitHubIcon({ className = "w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-      <path d="M9 18c-4.51 2-5-2-7-2" />
-    </svg>
-  );
-}
+export default function SocialDock({ expanded = false }: { expanded?: boolean }) {
+  const [hovered, setHovered] = useState<string | null>(null);
 
-export function LinkedInIcon({ className = "w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect x="2" y="9" width="4" height="12" rx="1" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
-
-export function InstagramIcon({ className = "w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-    </svg>
-  );
-}
-
-export function TwitterIcon({ className = "w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
-    </svg>
-  );
-}
-
-export function CoffeeIcon({ className = "w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
-      <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
-      <line x1="6" y1="2" x2="6" y2="4" />
-      <line x1="10" y1="2" x2="10" y2="4" />
-      <line x1="14" y1="2" x2="14" y2="4" />
-    </svg>
-  );
-}
-
-export function GlobeIcon({ className = "w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="10" />
-      <line x1="2" y1="12" x2="22" y2="12" />
-      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-    </svg>
-  );
-}
-
-export function ExternalLinkIcon({ className = "w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-      <polyline points="15 3 21 3 21 9" />
-      <line x1="10" y1="14" x2="21" y2="3" />
-    </svg>
-  );
-}
-
-
-export default function SocialDock({ className = "" }: { className?: string }) {
-  const items: SocialItem[] = [
+  const compactItems: DockEntry[] = [
     {
-      name: "GitHub",
+      id: "github",
+      label: "GitHub",
       href: profile.socials.github,
-      label: "GitHub @subham007ai",
-      icon: <GitHubIcon />
+      external: true,
+      handle: "@subham007ai on GitHub",
+      domain: "github.com",
+      note: "AI/ML & web source code",
+      icon: <Github size={17} />
     },
     {
-      name: "LinkedIn",
+      id: "linkedin",
+      label: "LinkedIn",
       href: profile.socials.linkedin,
-      label: "LinkedIn @subham-sarangi007",
-      icon: <LinkedInIcon />
+      external: true,
+      handle: "Subham Sarangi on LinkedIn",
+      domain: "linkedin.com",
+      note: "Experience & academic profile",
+      icon: <LinkedInBoxIcon />
     },
     {
-      name: "Instagram",
-      href: profile.socials.instagram || "https://instagram.com",
-      label: "Instagram",
-      icon: <InstagramIcon />
-    },
-    {
-      name: "Twitter / X",
+      id: "x",
+      label: "X",
       href: profile.socials.x,
-      label: "X @subhm0x",
-      icon: <TwitterIcon />
+      external: true,
+      handle: "@subhm0x on X",
+      domain: "x.com",
+      note: "Short notes & AI updates",
+      icon: <XIcon />
     },
     {
-      name: "Email",
-      href: `mailto:${profile.email}`,
-      label: `Email ${profile.email}`,
-      icon: <CoffeeIcon />
+      id: "youtube",
+      label: "YouTube",
+      href: profile.socials.youtube,
+      external: true,
+      handle: "@by.subham on YouTube",
+      domain: "youtube.com",
+      note: "Documentary tech & business",
+      icon: <Youtube size={18} />
     }
   ];
 
+  const fullItems: DockEntry[] = [
+    compactItems[2], // X
+    compactItems[1], // LinkedIn
+    compactItems[0], // GitHub
+    compactItems[3], // YouTube
+    {
+      id: "mail",
+      label: "Email",
+      href: `mailto:${profile.email}`,
+      handle: profile.email,
+      domain: "mailto",
+      note: "Direct email inquiry",
+      icon: <Mail size={17} />
+    },
+    {
+      id: "resume",
+      label: "Resume PDF",
+      href: profile.resume,
+      download: true,
+      handle: "Subham Sarangi — CV",
+      domain: "Subham_Sarangi.pdf",
+      note: "Download latest resume",
+      icon: <FileText size={17} />
+    }
+  ];
+
+  const items = expanded ? fullItems : compactItems;
+
   return (
-    <div className={`flex items-center gap-1.5 sm:gap-2 ${className}`} role="list" aria-label="Social links">
-      {items.map((item) => (
-        <a
-          key={item.name}
-          href={item.href}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={item.label}
-          className="group relative flex items-center justify-center p-2 rounded-lg text-muted hover:text-fg hover:scale-110 active:scale-90 transition-all duration-200"
-        >
-          <span className="transition-transform duration-200 group-hover:scale-110">
-            {item.icon}
-          </span>
-          <span className="sr-only">{item.name}</span>
-        </a>
-      ))}
-    </div>
+    <ul
+      className={expanded ? "socials socials-expanded" : "socials"}
+      aria-label="Social and quick links"
+      onMouseLeave={() => setHovered(null)}
+    >
+      {items.map(item => {
+        const isShown = expanded && hovered === item.id;
+
+        return (
+          <li key={item.id} className="social-item-wrap">
+            <a
+              className="icon-action pressable social-glyph"
+              href={item.href}
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noreferrer" : undefined}
+              download={item.download || undefined}
+              aria-label={item.label}
+              title={!expanded ? item.label : undefined}
+              onMouseEnter={() => {
+                if (expanded) setHovered(item.id);
+              }}
+              onFocus={() => {
+                if (expanded) setHovered(item.id);
+              }}
+              onBlur={() => setHovered(prev => (prev === item.id ? null : prev))}
+              onClick={() => playTick()}
+            >
+              {item.icon}
+              {isShown && (
+                <span className="social-hover-card" role="status">
+                  <span className="social-hover-banner" aria-hidden="true">
+                    <span className="social-hover-badge">{item.icon}</span>
+                    <span className="social-hover-note">{item.note}</span>
+                  </span>
+                  <strong>{item.handle}</strong>
+                  <span className="social-hover-domain">{item.domain}</span>
+                </span>
+              )}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

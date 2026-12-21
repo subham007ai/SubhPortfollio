@@ -6,6 +6,6 @@ export type Note = {
 };
 
 export const notes: Note[] = [
-  // Empty for now — the /notes page handles the empty state gracefully.
+  // The Journal shows its introduction until verified links are available.
   // Add new entries here as Subham publishes.
 ];

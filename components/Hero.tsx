@@ -1,66 +1,109 @@
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { FileText, MapPin, MessageCircle, Skull } from "lucide-react";
 import { profile } from "@/content/profile";
-import HeroAvatar from "./HeroAvatar";
+import { introduction } from "@/content/pages";
+import Landscape from "./Landscape";
+import LocalTime from "./LocalTime";
 import SocialDock from "./SocialDock";
+import SoundToggle from "./SoundToggle";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Hero() {
+  const leadParts = introduction[0].split("Artificial Intelligence and Machine Learning");
+
   return (
-    <section className="mx-auto max-w-content px-4 sm:px-6 md:px-10 pt-8 sm:pt-10 md:pt-14 pb-4 md:pb-6">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <motion.div
-          className="lg:col-span-7 space-y-3.5"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <h1 className="font-display font-normal text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.08] text-fgWarm">
-            hi, Subham here
-          </h1>
+    <section id="hero-section" className="band hero-band" aria-labelledby="intro">
+      <div className="inset hero-shell">
+        <Landscape />
 
-          <p className="text-base sm:text-lg font-medium text-fg/90 tracking-tight">
-            Full-Stack &amp; Applied AI Developer.
-          </p>
-
-          <p className="text-sm sm:text-[15px] leading-relaxed text-muted">
-            I spend most of my time building production AI systems and high-craft web interfaces, things like computer vision pipelines, multi-model verification architectures, and full-stack Next.js platforms that actually ship and work in the real world.
-          </p>
-
-          <p className="text-sm sm:text-[15px] leading-relaxed text-muted">
-            What I have shipped: <strong className="font-semibold text-fg">Minskey</strong>, an AI-driven verifiable career identity platform built for IdeaThon 2026 &amp; SIH with 3-model anti-cheat verification (<a href="https://credo2-gamma.vercel.app/" target="_blank" rel="noreferrer" className="underline underline-offset-4 decoration-muted/60 hover:decoration-fg hover:text-fg transition-colors">demo</a> · <a href="https://github.com/Credo-Organization/credo2" target="_blank" rel="noreferrer" className="underline underline-offset-4 decoration-muted/60 hover:decoration-fg hover:text-fg transition-colors">repo</a>).
-          </p>
-
-          <p className="text-sm sm:text-[15px] leading-relaxed text-muted">
-            Shipped the full web platform for <strong className="font-semibold text-fg">Odisha International Short Film Festival</strong> (<a href="https://www.odishafilmsociety.in/" target="_blank" rel="noreferrer" className="underline underline-offset-4 decoration-muted/60 hover:decoration-fg hover:text-fg transition-colors">live</a>) during a 6-week studio internship, and built a real-time <strong className="font-semibold text-fg">Face Mask Detection system</strong> on 30 FPS CPU (<a href="https://github.com/subham007ai/Face-Mask-detection" target="_blank" rel="noreferrer" className="underline underline-offset-4 decoration-muted/60 hover:decoration-fg hover:text-fg transition-colors">repo</a>).
-          </p>
-
-          <p className="text-sm sm:text-[15px] leading-relaxed text-muted">
-            Outside of my CS-AIML coursework at SOA University, I build bespoke client web apps, freelance on full-stack projects like <a href="https://websiteagencydesign.vercel.app/" target="_blank" rel="noreferrer" className="underline underline-offset-4 decoration-muted/60 hover:decoration-fg hover:text-fg transition-colors">Sitora</a>, and share what I&apos;m building on X as <a href="https://x.com/subhm0x" target="_blank" rel="noreferrer" className="underline underline-offset-4 decoration-muted/60 hover:decoration-fg hover:text-fg transition-colors">@subhm0x</a>.
-          </p>
-
-          <p className="text-sm sm:text-[15px] leading-relaxed text-muted">
-            When I&apos;m not shipping, I&apos;m either doing gym or sleeping.
-          </p>
-
-          <p className="text-sm sm:text-[15px] leading-relaxed text-fg pt-1">
-            <strong className="font-semibold">Open to Work:</strong> Freelance, Internships, or Collabs. <Link href="/contact" className="underline underline-offset-4 decoration-accent hover:text-accent font-medium transition-colors">Start a conversation</Link> · <Link href="#selected-work" className="underline underline-offset-4 decoration-muted/60 hover:decoration-fg hover:text-fg transition-colors">View selected work</Link>.
-          </p>
-
-          <div className="pt-2">
-            <SocialDock />
+        <div className="hero-top-bar reveal">
+          <div className="avatar-trigger">
+            <div className="avatar-frame">
+              <Image
+                src="/portrait-ascii.jpg"
+                alt={profile.name}
+                fill
+                sizes="84px"
+                priority
+              />
+            </div>
           </div>
-        </motion.div>
 
-        <motion.div
-          className="lg:col-span-5 flex justify-center lg:justify-end"
-          initial={{ opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <HeroAvatar imageSrc="/avatar.png" alt={profile.name} />
-        </motion.div>
+          <div className="hero-top-right">
+            <span className="place-trigger hero-clock-line">
+              <MapPin size={13} aria-hidden="true" />
+              <span>{profile.city}</span>
+              <LocalTime />
+            </span>
+
+            <div className="mobile-theme-slot">
+              <SoundToggle />
+              <ThemeToggle />
+            </div>
+          </div>
+        </div>
+
+        <div className="hero-identity-stack reveal">
+          <div className="hero-name-row">
+            <h1 id="intro" className="hero-title">{profile.headline}</h1>
+            <Skull size={20} className="hero-skull" aria-hidden="true" />
+          </div>
+          <div className="hero-role-row">
+            <p className="hero-role-line">{profile.role}</p>
+            <span className="hero-status">
+              <span className="availability-dot" aria-hidden="true" />
+              <span>Open to internships</span>
+            </span>
+          </div>
+
+          <div className="hero-pill-actions reveal reveal-1">
+            <a
+              className="hero-pill hero-pill-primary pressable"
+              href={profile.resume} download
+              data-sfx="confirm"
+              aria-label="Download Resume (PDF)"
+            >
+              <FileText size={15} />
+              <span>Resume</span>
+            </a>
+            <Link
+              className="hero-pill hero-pill-secondary pressable"
+              href="/contact"
+              data-sfx="keycap"
+            >
+              <MessageCircle size={15} />
+              <span>Let&apos;s Talk</span>
+            </Link>
+          </div>
+
+          <div className="hero-social-strip reveal reveal-1">
+            <SocialDock expanded />
+          </div>
+        </div>
+
+        <div className="hero-bio-block reveal reveal-2">
+          <p className="hero-lead">
+            {leadParts.length === 2 ? (
+              <>
+                {leadParts[0]}
+                <span className="hand-highlight">Artificial Intelligence &amp; Machine Learning</span>
+                {leadParts[1]}
+              </>
+            ) : introduction[0]}
+          </p>
+          <div className="hero-body">
+            <p>
+              {introduction[2].map(part =>
+                typeof part === "string" ? part : (
+                  <Link key={part.href} href={part.href} className="hand-highlight hero-hand-link">
+                    {part.text}
+                  </Link>
+                )
+              )}
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

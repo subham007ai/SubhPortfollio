@@ -1,68 +1,77 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
-const read = (file) => readFile(new URL(`../${file}`, import.meta.url), "utf8");
+const read = (file) => readFile(new URL("../" + file, import.meta.url), "utf8");
 
-test("home is a focused editorial entry point", async () => {
+test("project membership and order come from content, not the homepage", async () => {
   const page = await read("app/page.tsx");
-
-  assert.match(page, /GitHubActivity/);
-  assert.doesNotMatch(page, /ContactSection/);
-  assert.match(page, /FeaturedWork/);
+  const work = await read("components/FeaturedWork.tsx");
+  assert.match(page, /<Hero \/>[\s\S]+<FeaturedWork \/>/);
+  assert.doesNotMatch(page, /TechStack|GitHubActivity/);
+  assert.match(work, /project\.featured/);
+  assert.match(await read("components/ProjectGrid.tsx"), /"\/work\/" \+ project\.id/);
 });
 
-test("the hero offers direct, professional next steps without a novelty mode", async () => {
+test("the profile shows the approved greeting and contact action", async () => {
   const hero = await read("components/Hero.tsx");
-  const avatar = await read("components/HeroAvatar.tsx");
-
-  assert.match(hero, /View selected work/);
-  assert.match(hero, /Start a conversation/);
-  assert.doesNotMatch(avatar, /Aura Mode|🐈‍⬛|✨/);
+  assert.match(hero, /<h1.*profile\.headline/);
+  assert.match(hero, /href="\/contact"/);
+  assert.doesNotMatch(await read("components/SocialDock.tsx"), /instagram\.com\/?"/);
 });
 
-test("unfinished public content is honest and cannot masquerade as a download", async () => {
-  const contact = await read("components/pages/ContactClient.tsx");
-  const notes = await read("app/notes/page.tsx");
-
-  assert.match(contact, /Resume is in preparation/);
-  assert.doesNotMatch(contact, /Download CV \(PDF\)/);
-  assert.match(notes, /In progress/);
+test("there is a single main landmark and a keyboard skip link", async () => {
+  const shell = await read("app/layout.tsx");
+  assert.match(shell, /href="#content"/);
+  assert.match(shell, /<main id="content" tabIndex=\{-1\}>/);
+  for (const path of ["app/page.tsx", "components/NotFoundView.tsx"]) {
+    assert.doesNotMatch(await read(path), /<main\b|role="main"/);
+  }
 });
 
-test("footer removes fabricated visitor telemetry", async () => {
-  const footer = await read("components/Footer.tsx");
-
-  assert.doesNotMatch(footer, /Visitors:|Last visit:|ROUTES ·/);
+test("the primary navigation and sitemap include Journal and preserve old links", async () => {
+  assert.match(await read("lib/routes.ts"), /href: "\/journal", label: "Journal"/);
+  assert.match(await read("app/journal/page.tsx"), /title: "Journal — Subham Sarangi"/);
+  const { default: config } = await import("../next.config.mjs");
+  const redirects = await config.redirects();
+  assert.ok(redirects.some(r => r.source === "/notes" && r.destination === "/journal" && r.permanent));
+  const sitemap = await read("app/sitemap.ts");
+  assert.match(sitemap, /routes\.map/);
+  assert.match(sitemap, /projects\.map/);
+  for (const path of ["lib/routes.ts", "app/robots.ts", "app/sitemap.ts", "app/layout.tsx"]) {
+    assert.doesNotMatch(await read(path), /subhamsarangi\.vercel\.app/);
+  }
 });
 
-test("project links do not label a generic GitHub profile as a live preview", async () => {
-  const projects = await read("content/projects.ts");
-
-  assert.doesNotMatch(projects, /label: "Live Preview", href: "https:\/\/github\.com\/subham007ai"/);
+test("cover and project preview files exist", async () => {
+  const content = await read("content/projects.ts");
+  const paths = Array.from(content.matchAll(/(?:cover|preview|src): "(\/projects\/[^"]+)"/g), match => match[1]);
+  assert.ok(paths.length > 0);
+  for (const path of [...paths, "/ridges-day.webp", "/ridges-night.webp"]) {
+    await access(new URL("../public" + path, import.meta.url));
+  }
 });
 
-test("tech stack showcases authentic tools marquee and excludes unverified skills", async () => {
-  const techStack = await read("components/TechStack.tsx");
-
-  assert.match(techStack, /Tools that I have used/);
-  assert.match(techStack, /Python/);
-  assert.match(techStack, /TypeScript/);
-  assert.match(techStack, /OpenCV/);
-  assert.match(techStack, /FastAPI/);
-  assert.match(techStack, /Framer Motion/);
-  assert.doesNotMatch(techStack, /Django/);
-  assert.doesNotMatch(techStack, /pgvector/);
+test("no fabricated visitor telemetry or generic repository preview", async () => {
+  assert.doesNotMatch(await read("components/Footer.tsx"), /Visitors:|Last visit:|ROUTES ·/);
+  assert.doesNotMatch(await read("content/projects.ts"), /label: "Live Preview", href: "https:\/\/github\.com\/subham007ai"/);
 });
 
-test("not-found implements the minimalist typographic 404 and accessible go back flow", async () => {
-  const notFound = await read("app/not-found.tsx");
-  const notFoundView = await read("components/NotFoundView.tsx");
-
-  assert.match(notFound, /NotFoundView/);
-  assert.match(notFoundView, /Go back/);
-  assert.match(notFoundView, /404 - Page Not Found/);
-  assert.match(notFoundView, /handleBack/);
+test("missing pages retain the accessible go-back action", async () => {
+  const view = await read("components/NotFoundView.tsx");
+  assert.match(view, /Go back/);
+  assert.match(view, /404 - Page Not Found/);
+  assert.match(view, /handleBack/);
+  assert.match(view, /Escape/);
 });
 
-
+test("the homepage and Contact offer the same downloadable PDF", async () => {
+  const { profile } = await import("../content/profile.ts");
+  const pdf = await readFile(new URL("../public" + profile.resume, import.meta.url));
+  assert.equal(pdf.subarray(0,5).toString(), "%PDF-");
+  for (const path of ["components/Hero.tsx", "app/contact/page.tsx"]) {
+    const page = await read(path);
+    assert.match(page, /href=\{profile\.resume\} download/);
+    assert.doesNotMatch(page, /Resume%20request|Request my resume by email/i);
+  }
+});

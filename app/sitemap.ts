@@ -1,12 +1,10 @@
 import type { MetadataRoute } from "next";
-
-const base = process.env.NEXT_PUBLIC_SITE_URL || "https://subhamsarangi.vercel.app";
+import { routes, siteOrigin } from "@/lib/routes";
+import { projects } from "@/content/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/about", "/work", "/journey", "/notes", "/contact"].map(route => ({
-    url: `${base}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: route === "" ? 1 : 0.7
-  }));
+  return [
+    ...routes.map(route => route.href),
+    ...projects.map(project => `/work/${project.id}`)
+  ].map(path => ({ url: siteOrigin + path }));
 }

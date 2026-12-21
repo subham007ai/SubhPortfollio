@@ -28,6 +28,14 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
+  images: {
+    remotePatterns: [
+      { protocol: 'https', hostname: '**.ytimg.com' }
+    ]
+  },
+  async redirects() {
+    return [{ source: "/notes", destination: "/journal", permanent: true }];
+  },
   async headers() {
     return [
       {

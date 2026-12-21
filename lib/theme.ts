@@ -1,25 +1,28 @@
 export type Theme = "dark" | "light";
-export const THEME_KEY = "subham-theme";
+const storageKey = "subham-theme";
 
-export const themeInitScript = `(() => {
-  try {
-    const t = localStorage.getItem('${THEME_KEY}');
-    const sys = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    const theme = t === 'light' || t === 'dark' ? t : 'dark';
-    document.documentElement.setAttribute('data-theme', theme);
-  } catch (e) {
-    document.documentElement.setAttribute('data-theme', 'dark');
+// Apply before first paint; defaults to dark (Chiaroscuro Gallery) unless user chose light.
+export const themeInitScript = `try {
+  var saved = localStorage.getItem('${storageKey}');
+  if (saved === 'light' || saved === 'dark') {
+    document.documentElement.dataset.theme = saved;
   }
-})();`;
+} catch {}`;
 
-export function getStoredTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
-  const t = window.localStorage.getItem(THEME_KEY);
-  return t === "light" ? "light" : "dark";
+export function restoreTheme() {
+  try {
+    const saved = window.localStorage.getItem(storageKey);
+    if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+  } catch {
+    // Retain the in-memory preference if storage is unavailable.
+  }
 }
 
-export function setStoredTheme(t: Theme) {
-  if (typeof window === "undefined") return;
-  window.localStorage.setItem(THEME_KEY, t);
-  document.documentElement.setAttribute("data-theme", t);
+export function setTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme;
+  try {
+    window.localStorage.setItem(storageKey, theme);
+  } catch {
+    // A blocked storage API should only affect persistence.
+  }
 }

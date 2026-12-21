@@ -3,53 +3,56 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
-import "pullcord/pullcord.css";
-import "lenis/dist/lenis.css";
+import "@fontsource/caveat/400.css";
+import "@fontsource/caveat/600.css";
 import "./globals.css";
+import "./portfolio.css";
+import "./inside.css";
+import "./content.css";
+import { projects } from "@/content/projects";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { SmoothCursor } from "@/registry/magicui/smooth-cursor";
-import PageTransition from "@/components/PageTransition";
-import SmoothScroll from "@/components/SmoothScroll";
+import TactileDock from "@/components/TactileDock";
+import SoundListeners from "@/components/SoundListeners";
+import { MobileSubpageDock } from "@/components/MobileMenu";
 import { themeInitScript } from "@/lib/theme";
+import { siteOrigin } from "@/lib/routes";
 import { profile } from "@/content/profile";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://subhamsarangi.vercel.app"),
-  title: {
-    default: "Subham Sarangi — AI Engineering Student",
-    template: "%s"
-  },
+  metadataBase: new URL(siteOrigin),
+  title: `${profile.name} — ${profile.role}`,
   description: profile.shortBio,
   openGraph: {
-    title: "Subham Sarangi",
-    description: "AI Engineering Student · Building real-world projects",
+    title: profile.name + " — " + profile.role,
+    description: profile.shortBio,
     type: "website",
-    siteName: "Subham Sarangi"
+    siteName: profile.name
   },
-  twitter: {
-    card: "summary_large_image",
-    creator: "@subhm0x"
-  }
+  twitter: { card: "summary_large_image", creator: "@subhm0x" }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
-        <SmoothScroll>
-          <SmoothCursor />
-          <Nav />
-          <PageTransition>{children}</PageTransition>
+        <div className="midnight-mesh" aria-hidden="true" />
+        <a href="#content" className="skip">Skip to content</a>
+        <SoundListeners />
+        <Nav projectPages={projects.map(p => ({ href: "/work/" + p.id, label: p.title }))} />
+        <div className="page-shell" id="top">
+          <MobileSubpageDock />
+          <main id="content" tabIndex={-1}>{children}</main>
           <Footer />
-        </SmoothScroll>
-        <Analytics />
-        <SpeedInsights />
+        </div>
+        <div className="viewport-scroll-fade" aria-hidden="true" />
+        <TactileDock />
+        {process.env.VERCEL && <><Analytics /><SpeedInsights /></>}
       </body>
     </html>
   );

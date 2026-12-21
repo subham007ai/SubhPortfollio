@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
+import { profile } from "@/content/profile";
 
 // edge runtime: @vercel/og's node runtime crashes on Windows paths at build time
 export const runtime = "edge";
-export const alt = "Subham Sarangi — AI Engineering Student";
+export const alt = `${profile.name} — ${profile.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,36 +17,33 @@ export default function OgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0a0a0a",
-          backgroundImage: "radial-gradient(rgba(255,255,255,0.08) 1.5px, transparent 1.5px)",
-          backgroundSize: "28px 28px",
+          background: "#fffefa",
           padding: "64px",
           fontFamily: "sans-serif"
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <div style={{ width: 14, height: 14, borderRadius: 999, background: "#ff3b30" }} />
-          <div style={{ color: "#6b6b6b", fontSize: 26, letterSpacing: 8 }}>
-            AI ENGINEERING STUDENT · BHUBANESWAR
+          <div style={{ width: 14, height: 14, borderRadius: 999, background: "#116a64" }} />
+          <div style={{ color: "#5c6662", fontSize: 30 }}>
+            {profile.city}
           </div>
         </div>
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            color: "#f5f5f5",
+            color: "#17211f",
             fontSize: 148,
             fontWeight: 800,
             lineHeight: 0.95,
             letterSpacing: -6
           }}
         >
-          <span>SUBHAM</span>
-          <span style={{ color: "#8a8a8a" }}>SARANGI</span>
+          <span>Subham</span>
+          <span style={{ color: "#116a64" }}>Sarangi</span>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", color: "#6b6b6b", fontSize: 24, letterSpacing: 6 }}>
-          <span>PYTHON · ML · AUTOMATION</span>
-          <span>SOA · 2024–2028</span>
+        <div style={{ display: "flex", color: "#17211f", fontSize: 40 }}>
+          {profile.role}
         </div>
       </div>
     ),
