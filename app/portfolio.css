@@ -573,13 +573,13 @@ dialog::backdrop {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 112px;
+  height: 52px;
   z-index: 38;
   pointer-events: none;
   background: linear-gradient(
     to top,
-    var(--canvas) 0%,
-    color-mix(in srgb, var(--canvas) 74%, transparent) 44%,
+    color-mix(in srgb, var(--canvas) 78%, transparent) 0%,
+    color-mix(in srgb, var(--canvas) 24%, transparent) 55%,
     transparent 100%
   );
 }

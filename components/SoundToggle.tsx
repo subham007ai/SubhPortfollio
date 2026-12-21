@@ -18,7 +18,7 @@ const NEXT_MODE: Record<SoundMode, SoundMode> = {
 };
 
 export default function SoundToggle() {
-  const [mode, setMode] = useState<SoundMode>("sfx");
+  const [mode, setMode] = useState<SoundMode>("off");
 
   useEffect(() => {
     setMode(getSoundMode());

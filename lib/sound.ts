@@ -45,15 +45,15 @@ function getNoiseBuffer(audio: AudioContext): AudioBuffer {
 }
 
 export function getSoundMode(): SoundMode {
-  if (typeof window === "undefined") return "sfx";
+  if (typeof window === "undefined") return "off";
   try {
     const mode = window.localStorage.getItem(SOUND_MODE_KEY);
     if (mode === "sfx" || mode === "ambient" || mode === "off") return mode;
     const legacy = window.localStorage.getItem(LEGACY_SOUND_KEY);
-    if (legacy === "off") return "off";
-    return "sfx";
+    if (legacy === "sfx" || legacy === "ambient") return legacy;
+    return "off";
   } catch {
-    return "sfx";
+    return "off";
   }
 }
 

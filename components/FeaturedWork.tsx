@@ -8,7 +8,7 @@ export default function FeaturedWork() {
   return (
     <section id="selected-work" className="band home-block" tabIndex={-1}>
       <div className="inset">
-        <SectionHeading index="02 · Selected Projects" title="Favorite Projects" href="/work" action="Browse all projects" />
+        <SectionHeading index="02 · Work" title="Selected Projects" href="/work" action="Browse all projects" />
         <ProjectGrid items={selected} />
       </div>
     </section>

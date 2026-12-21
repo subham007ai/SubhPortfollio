@@ -1,5 +1,5 @@
 export const introduction = [
-  "I'm a CS undergrad in Bhubaneswar focusing on Artificial Intelligence and Machine Learning — mostly building models, testing what breaks, and shipping clean software.",
+  "I'm a CS undergrad at SOA University in Bhubaneswar focusing on Artificial Intelligence and Machine Learning — mostly building models, testing what breaks, and shipping clean software.",
   "I prefer working with real data, comparing baselines honestly, and turning experiments into usable products.",
   [
     "Lately I've worked on a ",

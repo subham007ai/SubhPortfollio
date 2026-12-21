@@ -1,6 +1,6 @@
 export const profile = {
   name: "Subham Sarangi",
-  headline: "Subham",
+  headline: "Subham Sarangi",
   role: "AI/ML Developer",
   city: "Bhubaneswar, India",
   resume: "/Subham_Sarangi.pdf",
