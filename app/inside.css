@@ -37,7 +37,7 @@
 }
 
 .text-action,
-.study-links span,
+.study-links > span,
 .next-work,
 .viewer-bar,
 .sketch-tools,
@@ -244,7 +244,7 @@
   flex-wrap: wrap;
 }
 
-.study-links span {
+.study-links > span {
   font-size: 13px;
   color: var(--muted);
   gap: 6px;
