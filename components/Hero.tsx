@@ -21,7 +21,7 @@ export default function Hero() {
           <div className="avatar-trigger">
             <div className="avatar-frame">
               <Image
-                src="/portrait-ascii.jpg"
+                src="/portrait-crt.jpg"
                 alt={profile.name}
                 fill
                 sizes="84px"

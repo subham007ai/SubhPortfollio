@@ -24,7 +24,7 @@ export default function AboutPage() {
         </div>
         <div className="bio-portrait">
           <div className="bio-portrait-inner">
-            <Image src="/portrait-ascii.jpg" alt="ASCII portrait of Subham Sarangi" fill priority sizes="128px" />
+            <Image src="/portrait-crt.jpg" alt="CRT pixel portrait of Subham Sarangi" fill priority sizes="128px" />
           </div>
         </div>
       </div>
