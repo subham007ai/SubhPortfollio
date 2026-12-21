@@ -68,6 +68,8 @@
   background: var(--bg-elevated);
   border: 1px solid var(--line-strong);
   width: fit-content;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 @media (hover: hover) {
@@ -225,6 +227,7 @@
   margin-bottom: 24px;
   font-size: 13.5px;
   color: var(--muted);
+  flex-wrap: wrap;
 }
 
 .study-nav-meta {
@@ -232,6 +235,7 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ochre);
+  white-space: nowrap;
 }
 
 .study h1 {
@@ -952,8 +956,17 @@
 
   .study-nav {
     margin-bottom: 18px;
-    gap: 8px;
+    gap: 8px 10px;
     font-size: 12.5px;
+  }
+  .study-nav .text-action {
+    font-size: 13px;
+    min-height: 36px;
+    padding-inline: 11px 10px;
+  }
+  .study-nav-meta {
+    font-size: 11px;
+    letter-spacing: 0.04em;
   }
 
   .study-cover-frame {
