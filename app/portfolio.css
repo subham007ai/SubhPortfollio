@@ -523,8 +523,27 @@ dialog::backdrop {
   place-items: center;
   border-radius: var(--radius-plate);
   background: rgba(8, 10, 11, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #f4f4f2;
+}
+
+@media (max-width: 520px) {
+  .cover-toolbar {
+    inset-block-end: 8px;
+    inset-inline-end: 8px;
+    gap: 4px;
+  }
+  .plate-mode-btn {
+    padding: 4px 6px;
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+  }
+  .cover-play-btn {
+    width: 25px;
+    height: 25px;
+  }
 }
 
 .hero-top-bar {

@@ -4,7 +4,7 @@ import { useEffect, useRef, type CSSProperties } from 'react';
 // Example usage: <SpaceDither scene="meadow" />
 // Supply a width via the parent. The canvas keeps a 16:9 aspect ratio.
 export default function SpaceDither({
-  scene = 'tidal',
+  scene = 'spiral',
   interactive = true,
   paused = false,
   maxWidth = 1440,

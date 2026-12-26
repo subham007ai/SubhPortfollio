@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FileText, MapPin, MessageCircle, Skull } from "lucide-react";
 import { profile } from "@/content/profile";
 import { introduction } from "@/content/pages";
-import SpaceLightfall from "./backgrounds/SpaceLightfall";
+import SpaceSpiral from "./backgrounds/SpaceSpiral";
 import CompanionCat from "./CompanionCat";
 import LocalTime from "./LocalTime";
 import SocialDock from "./SocialDock";
@@ -19,7 +19,7 @@ export default function Hero() {
         <div className="hero-cover-stage">
           <div className="cover-wrap">
             <div className="cover-inner cover-inner-space">
-              <SpaceLightfall className="cover-space-canvas" />
+              <SpaceSpiral className="cover-space-canvas" />
               <div className="cover-fade" aria-hidden="true" />
             </div>
           </div>
