@@ -12,8 +12,28 @@ import { routes } from "@/lib/routes";
 import { profile } from "@/content/profile";
 import { playClick, playTick } from "@/lib/sound";
 
-export default function Nav({ projectPages }: { projectPages: { href: string; label: string }[] }) {
-  const entries = [...routes, { href: "/resume", label: "Resume" }, ...projectPages];
+const ROUTE_KEYWORDS: Record<string, string> = {
+  "/": "home hero bio github contributions certifications skills",
+  "/about": "bio background soa university iter skills focus",
+  "/work": "projects archive ml web case studies",
+  "/journey": "education timeline milestones school university internship",
+  "/journal": "youtube videos reels documentaries notes writing articles",
+  "/contact": "email mail github linkedin x twitter reach hire internship",
+  "/resume": "cv pdf download experience"
+};
+
+type ProjectEntry = {
+  href: string;
+  label: string;
+  keywords?: string;
+};
+
+export default function Nav({ projectPages }: { projectPages: ProjectEntry[] }) {
+  const entries: ProjectEntry[] = [
+    ...routes.map(r => ({ ...r, keywords: ROUTE_KEYWORDS[r.href] ?? "" })),
+    { href: "/resume", label: "Resume", keywords: ROUTE_KEYWORDS["/resume"] },
+    ...projectPages
+  ];
   const pathname = usePathname();
   const search = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -24,10 +44,12 @@ export default function Nav({ projectPages }: { projectPages: { href: string; la
   const [headerWidth, setHeaderWidth] = useState(0);
   const reducedMotion = useReducedMotion();
   const term = query.trim().toLowerCase();
-  const matches = entries.filter(({ label, href }) =>
+  const matches = entries.filter(({ label, href, keywords }) =>
     label.toLowerCase().includes(term) ||
     href.split("/").pop()?.includes(term) ||
-    (term === "nmt" && href === "/work/neural-machine-translation")
+    (keywords?.toLowerCase().includes(term) ?? false) ||
+    (term === "nmt" && href === "/work/neural-machine-translation") ||
+    (term === "cv" && (href === "/resume" || href === "/work/face-mask-detection"))
   );
 
   function openSearch() {
@@ -37,7 +59,7 @@ export default function Nav({ projectPages }: { projectPages: { href: string; la
   }
 
   useEffect(() => {
-    setMac(/Mac|iPhone|iPad/.test(navigator.platform));
+    setMac(/Mac|iPhone|iPad/.test(navigator.userAgent));
     const onScroll = () => setScrolled(window.scrollY > 18);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -79,51 +101,53 @@ export default function Nav({ projectPages }: { projectPages: { href: string; la
   const edgePad = headerWidth > 0 ? Math.min(52, Math.max(20, Math.round(headerWidth * 0.036))) : 36;
 
   return (
-    <header ref={headerRef} className={scrolled ? "site-header is-scrolled" : "site-header"}>
-      <motion.div
-        className="site-header-inner"
-        initial={false}
-        animate={
-          headerWidth > 0
-            ? {
-                width: scrolled ? pillWidth : headerWidth,
-                paddingLeft: scrolled ? 20 : edgePad,
-                paddingRight: scrolled ? 16 : edgePad,
-                height: scrolled ? 54 : 64,
-                y: scrolled ? 10 : 0,
-                borderRadius: scrolled ? 18 : 0
-              }
-            : {
-                y: scrolled ? 10 : 0,
-                borderRadius: scrolled ? 18 : 0
-              }
-        }
-        transition={
-          reducedMotion
-            ? { duration: 0 }
-            : { type: "spring", stiffness: 250, damping: 28, mass: 0.85 }
-        }
-      >
-        <Link className="brand pressable" href="/" onClick={() => playTick()} aria-label={profile.name + " — Index"}>
-          <Signature text="Subham" fontSize={30} duration={0.8} color="var(--fg)" />
-        </Link>
+    <>
+      <header ref={headerRef} className={scrolled ? "site-header is-scrolled" : "site-header"}>
+        <motion.div
+          className="site-header-inner"
+          initial={false}
+          animate={
+            headerWidth > 0
+              ? {
+                  width: scrolled ? pillWidth : headerWidth,
+                  paddingLeft: scrolled ? 20 : edgePad,
+                  paddingRight: scrolled ? 16 : edgePad,
+                  height: scrolled ? 54 : 64,
+                  y: scrolled ? 10 : 0,
+                  borderRadius: scrolled ? 18 : 0
+                }
+              : {
+                  y: scrolled ? 10 : 0,
+                  borderRadius: scrolled ? 18 : 0
+                }
+          }
+          transition={
+            reducedMotion
+              ? { duration: 0 }
+              : { type: "spring", stiffness: 250, damping: 28, mass: 0.85 }
+          }
+        >
+          <Link className="brand pressable" href="/" onClick={() => playTick()} aria-label={profile.name + " — Index"}>
+            <Signature text="Subham" fontSize={30} duration={0.8} color="var(--fg)" />
+          </Link>
 
-        <div className="nav-actions">
-          <button
-            type="button"
-            className="search-trigger pressable"
-            aria-label="Search portfolio"
-            aria-haspopup="dialog"
-            onClick={openSearch}
-          >
-            <Search size={14} />
-            <span>Search</span>
-            <kbd>{mac ? "⌘K" : "Ctrl K"}</kbd>
-          </button>
-          <SoundToggle />
-          <ThemeToggle />
-        </div>
-      </motion.div>
+          <div className="nav-actions">
+            <button
+              type="button"
+              className="search-trigger pressable"
+              aria-label="Search portfolio"
+              aria-haspopup="dialog"
+              onClick={openSearch}
+            >
+              <Search size={14} />
+              <span>Search</span>
+              <kbd>{mac ? "⌘K" : "Ctrl K"}</kbd>
+            </button>
+            <SoundToggle />
+            <ThemeToggle />
+          </div>
+        </motion.div>
+      </header>
 
       <dialog
         className="site-search"
@@ -133,11 +157,13 @@ export default function Nav({ projectPages }: { projectPages: { href: string; la
         onClick={e => { if (e.target === search.current) search.current.close(); }}
         onKeyDown={event => {
           if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-          const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("input, a"));
+          const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("input, a, .search-command"));
           if (!items.length) return;
           const index = items.indexOf(document.activeElement as HTMLElement);
           event.preventDefault();
-          items[(index + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus();
+          const next = items[(index + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length];
+          next.focus();
+          next.scrollIntoView({ block: "nearest" });
         }}
       >
         <div className="dialog-surface">
@@ -146,13 +172,13 @@ export default function Nav({ projectPages }: { projectPages: { href: string; la
             <input
               ref={input}
               aria-label="Search pages and projects"
-              placeholder="Search pages, case studies, NMT…"
+              placeholder="Search pages, projects, YouTube, NMT…"
               value={query}
               onChange={e => setQuery(e.target.value)}
               onKeyDown={event => {
                 if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
                 event.preventDefault();
-                search.current?.querySelector("a")?.click();
+                (search.current?.querySelector<HTMLElement>("a, .search-command"))?.click();
               }}
             />
             <button type="button" className="icon-action pressable" aria-label="Close search" onClick={() => search.current?.close()}>
@@ -173,6 +199,6 @@ export default function Nav({ projectPages }: { projectPages: { href: string; la
           </div>
         </div>
       </dialog>
-    </header>
+    </>
   );
 }

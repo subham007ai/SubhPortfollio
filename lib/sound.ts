@@ -205,6 +205,30 @@ export function playFlip() {
   playCardFlip(1);
 }
 
+/** Tiny soft CRT companion chirp on pounce/pet — only plays when sound is unmuted */
+export function playPurrHop() {
+  if (!isSoundEnabled()) return;
+  const audio = getCtx();
+  if (!audio) return;
+  const now = audio.currentTime;
+
+  const osc = audio.createOscillator();
+  const gain = audio.createGain();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(640, now);
+  osc.frequency.exponentialRampToValueAtTime(920, now + 0.045);
+  osc.frequency.exponentialRampToValueAtTime(760, now + 0.095);
+
+  gain.gain.setValueAtTime(0.0008, now);
+  gain.gain.linearRampToValueAtTime(0.022, now + 0.016);
+  gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.105);
+
+  osc.connect(gain);
+  gain.connect(audio.destination);
+  osc.start(now);
+  osc.stop(now + 0.11);
+}
+
 /** Harmonic two-note confirmation chime (C5 -> G5) */
 export function playConfirm() {
   if (!isSoundEnabled()) return;

@@ -14,7 +14,7 @@
   text-wrap: balance;
 }
 
-.inside h2:not(.preview-caption h2) {
+.inside h2:not(.preview-titles h2) {
   font-size: clamp(20px, 2.5vw, 24px);
   font-weight: 570;
   line-height: 1.25;
@@ -214,8 +214,8 @@
   overflow-wrap: anywhere;
 }
 
-.archive .preview-caption h2 {
-  font-size: 21px;
+.archive .preview-titles h2 {
+  font-size: 19.5px;
 }
 
 /* Case study */
@@ -946,8 +946,8 @@
     display: none;
   }
 
-  .archive .preview-caption h2 {
-    font-size: 19px;
+  .archive .preview-titles h2 {
+    font-size: 18px;
   }
 
   .study {

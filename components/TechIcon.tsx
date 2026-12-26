@@ -1,4 +1,5 @@
 export function TechIcon({ name }: { name: string }) {
+  const baseName = name.replace(/\s+\d+(?:\.\d+)*$/, "");
   const props = {
     width: 15,
     height: 15,
@@ -11,7 +12,7 @@ export function TechIcon({ name }: { name: string }) {
     "aria-hidden": true as const
   };
 
-  switch (name) {
+  switch (baseName) {
     case "Python":
       return (
         <svg {...props}>

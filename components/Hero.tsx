@@ -3,7 +3,8 @@ import Link from "next/link";
 import { FileText, MapPin, MessageCircle, Skull } from "lucide-react";
 import { profile } from "@/content/profile";
 import { introduction } from "@/content/pages";
-import Landscape from "./Landscape";
+import SpaceLightfall from "./backgrounds/SpaceLightfall";
+import CompanionCat from "./CompanionCat";
 import LocalTime from "./LocalTime";
 import SocialDock from "./SocialDock";
 import SoundToggle from "./SoundToggle";
@@ -15,7 +16,15 @@ export default function Hero() {
   return (
     <section id="hero-section" className="band hero-band" aria-labelledby="intro">
       <div className="inset hero-shell">
-        <Landscape />
+        <div className="hero-cover-stage">
+          <div className="cover-wrap">
+            <div className="cover-inner cover-inner-space">
+              <SpaceLightfall className="cover-space-canvas" />
+              <div className="cover-fade" aria-hidden="true" />
+            </div>
+          </div>
+          <CompanionCat />
+        </div>
 
         <div className="hero-top-bar reveal">
           <div className="avatar-trigger">

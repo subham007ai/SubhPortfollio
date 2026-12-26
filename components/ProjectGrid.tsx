@@ -4,10 +4,34 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion, type PanInfo, type Variants } from "framer-motion";
-import { ArrowUpRight, Github, Globe } from "lucide-react";
+import { Github, Globe } from "lucide-react";
 import type { Project } from "@/content/projects";
 import { projectLinks } from "@/lib/projectLinks";
 import { playCardFlip, playTick } from "@/lib/sound";
+import { TechIcon } from "./TechIcon";
+
+const cardMeta: Record<string, { subtitle: string; badge: string; tone: "ocean" | "amber" | "violet" | "emerald" }> = {
+  "neural-machine-translation": {
+    subtitle: "Seq2Seq + Bahdanau Attention",
+    badge: "31.11 BLEU",
+    tone: "ocean"
+  },
+  "face-mask-detection": {
+    subtitle: "Real-Time CPU Vision Pipeline",
+    badge: "100% test acc",
+    tone: "emerald"
+  },
+  "oisff": {
+    subtitle: "Official Film Festival Platform",
+    badge: "Shipped · 6 wks",
+    tone: "amber"
+  },
+  "sitora": {
+    subtitle: "Agency Showcase & Cost Estimator",
+    badge: "Interactive",
+    tone: "violet"
+  }
+};
 
 const specLines: Record<string, string[]> = {
   "neural-machine-translation": [
@@ -90,26 +114,34 @@ export default function ProjectGrid({ items, archive = false, filter }: {
         {items.map((project, idx) => {
           const url = "/work/" + project.id + (filter ? "?from=" + encodeURIComponent(filter) : "");
           const links = projectLinks(project);
-          const visibleTags = project.stack.slice(0, 4);
+          const hasLive = links.some(l => !l.source);
+          const visibleTags = project.stack.slice(0, 2);
           const extraTags = project.stack.length - visibleTags.length;
           const specs = specLines[project.id] ?? [];
+          const meta = cardMeta[project.id] ?? { subtitle: project.kind, badge: project.year, tone: "ocean" as const };
           const isPlate = project.preview.endsWith("overview.png");
 
           return (
             <article className="work-preview" key={project.id}>
               <Link href={url} className="preview-link" aria-label={project.title}>
-                <div className={isPlate ? "preview-art preview-art-plate" : "preview-art"}>
-                  <Image
-                    src={project.preview}
-                    fill
-                    alt=""
-                    priority={!archive && idx === 0}
-                    sizes={
-                      !archive && idx === 0
-                        ? "(max-width: 760px) 100vw, 480px"
-                        : "(max-width: 720px) 100vw, 400px"
-                    }
-                  />
+                <div className={`preview-art preview-tone-${meta.tone}${isPlate ? " preview-art-plate" : ""}`}>
+                  <div className="preview-stage">
+                    <Image
+                      src={project.preview}
+                      fill
+                      alt=""
+                      priority={!archive && idx === 0}
+                      sizes={
+                        !archive && idx === 0
+                          ? "(max-width: 760px) 100vw, 480px"
+                          : "(max-width: 720px) 100vw, 400px"
+                      }
+                    />
+                  </div>
+                  <span className="preview-pill">
+                    <i aria-hidden="true" />
+                    {meta.badge}
+                  </span>
                   {specs.length > 0 && (
                     <div className="preview-spec-overlay" aria-hidden="true">
                       {specs.map(line => (
@@ -124,43 +156,47 @@ export default function ProjectGrid({ items, archive = false, filter }: {
                   )}
                 </div>
                 <div className="preview-body">
-                  <div className="preview-meta">
-                    <span className="preview-kind">{project.kind}</span>
-                    <span className="preview-year tabular">{project.year}</span>
-                  </div>
-                  <div className="preview-caption">
-                    <Heading>{project.title}</Heading>
-                    <ArrowUpRight size={17} />
+                  <div className="preview-head">
+                    <div className="preview-titles">
+                      <Heading>{project.title}</Heading>
+                      <p className="preview-subtitle">{meta.subtitle}</p>
+                    </div>
+                    <span className={hasLive ? "preview-status is-live" : "preview-status"}>
+                      <i aria-hidden="true" />
+                      {hasLive ? "Live" : project.year}
+                    </span>
                   </div>
                   <p className="card-detail">{project.summary}</p>
                 </div>
               </Link>
-              {(archive || !!links.length) && (
-                <div className="preview-footer">
-                  {archive && (
-                    <ul className="tags" aria-label="Technologies">
-                      {visibleTags.map(tool => <li key={tool}>{tool}</li>)}
-                      {extraTags > 0 && <li className="tags-more">+{extraTags}</li>}
-                    </ul>
-                  )}
-                  {!!links.length && (
-                    <div className="card-links">
-                      {links.map(({ href, source }) => (
-                        <a
-                          key={href}
-                          href={href}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={(source ? "GitHub" : "Live") + " — " + project.title}
-                        >
-                          {source ? <><Github size={14} />GitHub</> : <><Globe size={14} />Live</>}
-                          <ArrowUpRight size={13} />
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
+              <div className="preview-footer">
+                <ul className="tags" aria-label="Technologies">
+                  {visibleTags.map(tool => (
+                    <li key={tool}>
+                      <TechIcon name={tool} />
+                      <span>{tool}</span>
+                    </li>
+                  ))}
+                  {extraTags > 0 && <li className="tags-more">+{extraTags}</li>}
+                </ul>
+                {!!links.length && (
+                  <div className="card-links">
+                    {links.map(({ href, source }) => (
+                      <a
+                        key={href}
+                        href={href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="card-icon-link pressable"
+                        aria-label={(source ? "GitHub" : "Live") + " — " + project.title}
+                        title={source ? "Source on GitHub" : "Open live site"}
+                      >
+                        {source ? <Github size={16} /> : <Globe size={16} />}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
             </article>
           );
         })}
@@ -180,6 +216,10 @@ export default function ProjectGrid({ items, archive = false, filter }: {
                 const project = items[idx];
                 const url = "/work/" + project.id;
                 const links = projectLinks(project);
+                const hasLive = links.some(l => !l.source);
+                const visibleTags = project.stack.slice(0, 2);
+                const extraTags = project.stack.length - visibleTags.length;
+                const meta = cardMeta[project.id] ?? { subtitle: project.kind, badge: project.year, tone: "ocean" as const };
                 const isFront = offset === 0;
                 const isPlate = project.preview.endsWith("overview.png");
                 const tilt = offset === 0 ? 0 : offset === 1 ? 1.4 : -1.5;
@@ -223,29 +263,46 @@ export default function ProjectGrid({ items, archive = false, filter }: {
                         }
                       }}
                     >
-                      <div className={isPlate ? "preview-art preview-art-plate" : "preview-art"}>
-                        <Image
-                          src={project.preview}
-                          fill
-                          alt=""
-                          draggable={false}
-                          sizes="92vw"
-                        />
+                      <div className={`preview-art preview-tone-${meta.tone}${isPlate ? " preview-art-plate" : ""}`}>
+                        <div className="preview-stage">
+                          <Image
+                            src={project.preview}
+                            fill
+                            alt=""
+                            draggable={false}
+                            sizes="92vw"
+                          />
+                        </div>
+                        <span className="preview-pill">
+                          <i aria-hidden="true" />
+                          {meta.badge}
+                        </span>
                       </div>
                       <div className="preview-body">
-                        <div className="preview-meta">
-                          <span className="preview-kind">{project.kind}</span>
-                          <span className="preview-year tabular">{project.year}</span>
-                        </div>
-                        <div className="preview-caption">
-                          <Heading>{project.title}</Heading>
-                          <ArrowUpRight size={17} />
+                        <div className="preview-head">
+                          <div className="preview-titles">
+                            <Heading>{project.title}</Heading>
+                            <p className="preview-subtitle">{meta.subtitle}</p>
+                          </div>
+                          <span className={hasLive ? "preview-status is-live" : "preview-status"}>
+                            <i aria-hidden="true" />
+                            {hasLive ? "Live" : project.year}
+                          </span>
                         </div>
                         <p className="card-detail">{project.summary}</p>
                       </div>
                     </Link>
-                    {!!links.length && (
-                      <div className="preview-footer">
+                    <div className="preview-footer">
+                      <ul className="tags" aria-label="Technologies">
+                        {visibleTags.map(tool => (
+                          <li key={tool}>
+                            <TechIcon name={tool} />
+                            <span>{tool}</span>
+                          </li>
+                        ))}
+                        {extraTags > 0 && <li className="tags-more">+{extraTags}</li>}
+                      </ul>
+                      {!!links.length && (
                         <div className="card-links">
                           {links.map(({ href, source }) => (
                             <a
@@ -253,17 +310,18 @@ export default function ProjectGrid({ items, archive = false, filter }: {
                               href={href}
                               target="_blank"
                               rel="noreferrer"
+                              className="card-icon-link pressable"
                               tabIndex={isFront ? undefined : -1}
                               onPointerDown={e => e.stopPropagation()}
                               aria-label={(source ? "GitHub" : "Live") + " — " + project.title}
+                              title={source ? "Source on GitHub" : "Open live site"}
                             >
-                              {source ? <><Github size={14} />GitHub</> : <><Globe size={14} />Live</>}
-                              <ArrowUpRight size={13} />
+                              {source ? <Github size={16} /> : <Globe size={16} />}
                             </a>
                           ))}
                         </div>
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </motion.article>
                 );
               })}

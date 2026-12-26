@@ -44,7 +44,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="midnight-mesh" aria-hidden="true" />
         <a href="#content" className="skip">Skip to content</a>
         <SoundListeners />
-        <Nav projectPages={projects.map(p => ({ href: "/work/" + p.id, label: p.title }))} />
+        <Nav
+          projectPages={projects.map(p => ({
+            href: "/work/" + p.id,
+            label: p.title,
+            keywords: [p.kind, p.id, ...p.stack, p.context].join(" ")
+          }))}
+        />
         <div className="page-shell" id="top">
           <MobileSubpageDock />
           <main id="content" tabIndex={-1}>{children}</main>
