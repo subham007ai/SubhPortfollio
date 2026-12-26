@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Ridges from "./Ridges";
+import CompanionCat from "./CompanionCat";
 
 export default function NotFoundView() {
   const router = useRouter();
@@ -23,7 +24,10 @@ export default function NotFoundView() {
 
   return (
     <section className="lost inside inset">
-      <Ridges seed={6} height={100} />
+      <div className="lost-ridge-stage">
+        <Ridges seed={6} height={100} />
+        <CompanionCat variant="lost" />
+      </div>
       <h1 aria-label="404 - Page Not Found">Page not found</h1>
       <p className="lead">404 · This link is missing or out of date.</p>
       <div className="lost-actions">

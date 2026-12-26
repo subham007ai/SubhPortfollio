@@ -28,7 +28,7 @@ export default function SpaceDither({
         height: 'auto',
         aspectRatio: '16/9',
         pointerEvents: 'none',
-        background: 'black',
+        background: 'transparent',
         ...style,
       }}
     />
@@ -70,7 +70,34 @@ const figures = {
   lightfall: [941, 616, 35],
 };
 
-function createSpace(scene: SpaceScene, W: number, H: number) {
+type RenderFn = (
+  out: Uint8ClampedArray,
+  t: number,
+  mouse?: { x: number; y: number; strength: number },
+) => void;
+
+const spaceCache = new Map<string, RenderFn>();
+
+function cacheSpace(key: string, fn: RenderFn) {
+  if (spaceCache.size >= 3) {
+    const oldest = spaceCache.keys().next().value;
+    if (oldest) spaceCache.delete(oldest);
+  }
+  spaceCache.set(key, fn);
+}
+
+const nextTick = () => new Promise<void>((resolve) => window.setTimeout(resolve, 0));
+
+async function createSpaceAsync(
+  scene: SpaceScene,
+  W: number,
+  H: number,
+  signal: AbortSignal,
+): Promise<RenderFn | undefined> {
+  const cacheKey = `${scene}:${W}:${H}`;
+  const cached = spaceCache.get(cacheKey);
+  if (cached) return cached;
+
   const d = W / 1600,
     size = W * H,
     base = new Float32Array(3 * size),
@@ -116,6 +143,9 @@ function createSpace(scene: SpaceScene, W: number, H: number) {
       threshold[y * W + x] = ((v + 0.5) / 64 - 0.5) * 0.84 + (rand() - 0.5) * 0.38;
     }
   for (let i = 0; i < lut.length; i++) lut[i] = 255 * (1 - exp(-i / 1010));
+  await nextTick();
+  if (signal.aborted) return undefined;
+
   let buf = base;
   function add(p: number, c: RGB, v: number) {
     buf[p] += v * c[0];
@@ -214,9 +244,13 @@ function createSpace(scene: SpaceScene, W: number, H: number) {
     if (shine && power > (isFall ? 0.84 : 0.37)) flare(x, y, c, min(2.6, power));
     else dust(x, y, c, power);
   }
-  function streams() {
+  async function streams() {
     const total = isFall ? 1490 : isSpiral ? 1650 : 2050;
     for (let l = 0; l < total; l++) {
+      if (l > 0 && l % 320 === 0) {
+        await nextTick();
+        if (signal.aborted) return;
+      }
       const path = new Float32Array((segments + 1) * 3);
       const h = rand(),
         p = rand() * tau,
@@ -225,7 +259,6 @@ function createSpace(scene: SpaceScene, W: number, H: number) {
       let col: RGB = silver,
         gain = 1;
       if (scene === 'tidal') {
-        // An asymmetric hairpin with a compressed inner lip and branching outer streams.
         const lane = pow(h, 1.93),
           r = lane * 750;
         col = tint < 0.08 ? sun : tint < 0.115 ? rose : tint < 0.35 ? ice : silver;
@@ -256,7 +289,6 @@ function createSpace(scene: SpaceScene, W: number, H: number) {
           track(path, i, x, y, val);
         }
       } else if (isSpiral) {
-        // A tilted logarithmic spiral viewed from a low ridge.
         const branch = floor(rand() * 4),
           r0 = gaussian(),
           blur = pow(rand(), 2);
@@ -354,7 +386,6 @@ function createSpace(scene: SpaceScene, W: number, H: number) {
       }
     }
   }
-  // Soft light is derived from the dust density at two spatial scales.
   function bloom(radius: number, gain: number) {
     const w = W >> 2,
       h = H >> 2;
@@ -401,8 +432,12 @@ function createSpace(scene: SpaceScene, W: number, H: number) {
         }
       }
   }
-  function terrain() {
-    for (let j = 0; j < H; j++)
+  async function terrain() {
+    for (let j = 0; j < H; j++) {
+      if (j > 0 && j % 90 === 0) {
+        await nextTick();
+        if (signal.aborted) return;
+      }
       for (let i = 0; i < W; i++) {
         const x = i / d,
           y = j / d,
@@ -412,7 +447,9 @@ function createSpace(scene: SpaceScene, W: number, H: number) {
             dx = x - 1105;
           const center = bell(dx / 420) * bell((y - 630) / 230);
           if (z < 0) {
-            add(k, [1, 0.93, 0.85], center * 1.13 * (0.71 + 0.6 * fbm(x * 0.013, y * 0.009, 4)));
+            if (center > 0.002) {
+              add(k, [1, 0.93, 0.85], center * 1.13 * (0.71 + 0.6 * fbm(x * 0.013, y * 0.009, 4)));
+            }
             continue;
           }
           const u = fbm(x * 0.003 + y * 0.009, z * 0.065 + 0.6 * sin(x * 0.013), 4);
@@ -444,6 +481,7 @@ function createSpace(scene: SpaceScene, W: number, H: number) {
           }
         }
       }
+    }
     if (isFall)
       for (let i = 0; i < 35000; i++) {
         const x = rand() * 1600,
@@ -564,7 +602,6 @@ function createSpace(scene: SpaceScene, W: number, H: number) {
     }
   }
   function wind(t: number) {
-    // Advect the cloud field along the limb. The texture wraps over the loop.
     const a = sin(t * tau),
       b = cos(t * tau);
     for (let i = 0; i < cloudIndex.length; i++) {
@@ -701,17 +738,23 @@ function createSpace(scene: SpaceScene, W: number, H: number) {
   }
   if (isField) field();
   else {
-    streams();
+    await streams();
+    if (signal.aborted) return undefined;
     bloom(6, 0.74);
+    await nextTick();
+    if (signal.aborted) return undefined;
     bloom(33, 0.31);
-    if (isFall || isSpiral) terrain();
+    await nextTick();
+    if (signal.aborted) return undefined;
+    if (isFall || isSpiral) await terrain();
+    if (signal.aborted) return undefined;
   }
   buf = frame;
-  function render(
+  const render: RenderFn = (
     out: Uint8ClampedArray,
     t: number,
     mouse?: { x: number; y: number; strength: number },
-  ) {
+  ) => {
     t = t - floor(t);
     frame.set(base);
     if (isField) wind(t);
@@ -748,7 +791,8 @@ function createSpace(scene: SpaceScene, W: number, H: number) {
       }
       out[to + 3] = 255;
     }
-  }
+  };
+  cacheSpace(cacheKey, render);
   return render;
 }
 
@@ -763,12 +807,13 @@ function mountSpace(canvas: HTMLCanvasElement, scene: SpaceScene, options: Playe
   let w = 0,
     h = 0,
     frame: ImageData,
-    draw: ReturnType<typeof createSpace> | undefined;
+    draw: RenderFn | undefined;
   let raf = 0,
     visible = true,
     previous = 0,
     elapsed = 0,
-    resizeTimer = 0;
+    resizeTimer = 0,
+    bakeId = 0;
   const mouse = { x: 0.5, y: 0.5, strength: 0 };
   let goal = 0;
   function animate(time: number) {
@@ -792,21 +837,41 @@ function mountSpace(canvas: HTMLCanvasElement, scene: SpaceScene, options: Playe
   }
   function resize() {
     if (!visible || !canvas.clientWidth) return;
-    const cap = Math.min(1920, Math.max(480, options.maxWidth || 1440));
+    const cap = Math.min(1920, Math.max(480, options.maxWidth || 960));
     const width =
       16 *
       Math.floor(
-        Math.min(cap, Math.max(480, canvas.clientWidth * Math.min(devicePixelRatio || 1, 1.8))) / 16,
+        Math.min(cap, Math.max(480, canvas.clientWidth * Math.min(devicePixelRatio || 1, 1.5))) / 16,
       );
     if (width === w) return;
     w = width;
     h = (w * 9) / 16;
-    draw = createSpace(scene, w, h);
-    canvas.width = w;
-    canvas.height = h;
-    frame = ctx.createImageData(w, h);
-    previous = 0;
-    start();
+    const targetW = w;
+    const targetH = h;
+    const currentBake = ++bakeId;
+    const cached = spaceCache.get(`${scene}:${targetW}:${targetH}`);
+    if (cached) {
+      draw = cached;
+      canvas.width = targetW;
+      canvas.height = targetH;
+      frame = ctx.createImageData(targetW, targetH);
+      previous = 0;
+      draw(frame.data, elapsed / 12000, mouse);
+      ctx.putImageData(frame, 0, 0);
+      start();
+      return;
+    }
+    createSpaceAsync(scene, targetW, targetH, controller.signal).then((fn) => {
+      if (!fn || controller.signal.aborted || currentBake !== bakeId) return;
+      draw = fn;
+      canvas.width = targetW;
+      canvas.height = targetH;
+      frame = ctx.createImageData(targetW, targetH);
+      previous = 0;
+      draw(frame.data, elapsed / 12000, mouse);
+      ctx.putImageData(frame, 0, 0);
+      start();
+    });
   }
   function pointer(e: PointerEvent) {
     if (!visible || motion.matches || options.paused) return;

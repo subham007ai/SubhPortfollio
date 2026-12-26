@@ -147,9 +147,15 @@
   padding-bottom: 48px;
 }
 
-.lost .ridges {
+.lost-ridge-stage {
+  position: relative;
   width: min(380px, 88%);
   margin: 0 auto 28px;
+}
+
+.lost .ridges {
+  width: 100%;
+  margin: 0;
 }
 
 .lost .lead {

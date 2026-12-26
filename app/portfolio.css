@@ -430,7 +430,9 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #02050d;
+  background:
+    radial-gradient(65% 75% at 68% 65%, rgba(255, 224, 190, 0.14), transparent 65%),
+    #07090e;
 }
 
 .cover-space-canvas {
@@ -671,6 +673,14 @@ dialog::backdrop {
   color: var(--muted);
 }
 
+.local-time-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: default;
+  outline: none;
+}
+
 .local-time {
   font-variant-numeric: tabular-nums;
   color: var(--fg);
@@ -678,6 +688,60 @@ dialog::backdrop {
 
 .local-zone {
   color: var(--muted);
+}
+
+.local-presence-pop {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  color: var(--fg);
+  font: 500 11px/1.1 var(--font-mono);
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 160ms ease-out, transform 180ms var(--ease-out-quint);
+  z-index: 8;
+}
+
+:root[data-theme="light"] .local-presence-pop {
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.14);
+}
+
+.local-presence-pop i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.local-presence-pop.is-morning i {
+  background: var(--hand-ink);
+}
+
+.local-presence-pop.is-night i {
+  background: #818cf8;
+}
+
+.place-trigger:hover .local-presence-pop,
+.place:hover .local-presence-pop,
+.local-time-wrap:hover .local-presence-pop,
+.local-time-wrap:focus-visible .local-presence-pop {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.place .local-presence-pop {
+  right: auto;
+  left: 0;
 }
 
 .hero-pill-actions {
@@ -891,6 +955,26 @@ dialog::backdrop {
   top: -27px;
   right: 22px;
   z-index: 6;
+}
+
+.bruno-perch-lost {
+  top: auto;
+  bottom: 24px;
+  right: 18%;
+}
+
+.bruno-hearts {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 4px;
+  display: inline-flex;
+  gap: 4px;
+  color: #fb7185;
+  pointer-events: none;
+}
+
+.bruno-hearts svg:nth-child(2) {
+  transform: translateY(-4px) scale(0.82);
 }
 
 .bruno-btn {
